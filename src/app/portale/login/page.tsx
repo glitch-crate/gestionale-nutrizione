@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AuthCard, authLinkClass } from "@/components/shared/AuthCard";
+import { GlowContactButton } from "@/components/portale/auth/GlowContactButton";
 import { PortaleLoginForm } from "@/components/portale/auth/PortaleLoginForm";
 import { StudioContactLinks } from "@/components/portale/layout/StudioContacts";
 
@@ -32,6 +33,7 @@ export default async function PortaleLoginPage({
     <AuthCard
       subtitle="Accedi per gestire i tuoi appuntamenti"
       notice={notice}
+      after={<GlowContactButton />}
       footer={
         <>
           Non hai un account?{" "}

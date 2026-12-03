@@ -142,6 +142,16 @@ I nomi delle variabili sono quelli di `src/app/globals.css`.
 3. **Il biglietto chiude il percorso.** Dopo la prenotazione compare il biglietto con "Ti
    aspettiamo." sopra.
 
+## Eccezione: bottone di contatto nel login del portale
+Sotto il riquadro di `/portale/login` c'è il bottone di contatto dello sviluppatore
+(`GlowContactButton`), voluto esplicitamente dal titolare. È l'unico punto dove sono ammessi un
+secondo elemento terracotta accanto all'azione principale e animazioni continue:
+- su computer la luce del bordo segue il mouse e al passaggio compaiono stelline e alone;
+- sul telefono resta a riposo (linea che gira sul bordo e alone leggero) e al tocco si illumina
+  per mezzo secondo prima di aprire WhatsApp;
+- con `prefers-reduced-motion` resta fermo.
+Non va copiato in altre pagine.
+
 ## Movimento
 - **Approccio:** minimo e calmo. Niente rimbalzi, lampeggi o ingrandimenti.
 - **Curve:** in entrata `cubic-bezier(.2,.7,.2,1)`, in uscita `ease-in`.
@@ -171,4 +181,5 @@ e dashboard) è stata generata durante la definizione del sistema e non fa parte
 | 11/11/2026 | Nuovi colori Salvia e Argilla | Fascia del portale e orario scelto, senza aggiungere un secondo accento. |
 | 11/11/2026 | Portale: solo orari liberi e biglietto di conferma | Calma invece di scarsità; il biglietto è il momento in cui il cliente si sente in buone mani. |
 | 11/11/2026 | Scartata la dashboard raccontata in una frase | Il professionista preferisce le card con i numeri in vista. |
+| 03/12/2026 | Bottone di contatto luminoso sotto il login del portale (eccezione) | Richiesto dal titolare; limitato a quella pagina, con gli effetti al passaggio solo dove c'è un mouse. |
 | 12/11/2026 | Barra laterale dello studio fissa solo da 1024px; menu del portale su una riga con pagina attuale evidenziata | Sul tablet la barra fissa lasciava al contenuto meno di 520px; sul telefono il menu del portale andava a capo. |

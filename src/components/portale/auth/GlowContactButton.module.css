@@ -1,0 +1,241 @@
+/* Bottone di contatto luminoso (pagina di login del portale).
+   Portato da bottone-glow/index.html: colori del sistema di design, luce
+   terracotta sul bordo che segue il cursore, linea che gira lungo il bordo. */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  max-width: 100%;
+  padding: 2px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--color-accent);
+  --x: 50%;
+  --y: 0px;
+  --i: 0;
+  background: var(--color-accent);
+  box-shadow: 0 1px 2px rgb(32 38 31 / 0.12);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15),
+    box-shadow 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.inner {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 24px;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 8px rgb(224 122 69 / 0.12);
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 130% at 50% 118%, #fbd3b6 0%, #fde6d5 35%, #fff3ea 70%, #ffffff 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.label {
+  position: relative;
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.edge {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 2px;
+  background: radial-gradient(
+    180px circle at var(--x) var(--y),
+    #ffd7b5 0%,
+    #ff9a52 18%,
+    #e07a45 40%,
+    rgb(173 83 48 / 0.5) 62%,
+    transparent 80%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--i);
+  pointer-events: none;
+}
+
+.edgeGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  filter: blur(5px);
+  pointer-events: none;
+}
+.edgeGlow .edge {
+  padding: 3px;
+}
+
+.aura {
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  border-radius: 48px;
+  background: radial-gradient(
+    140px circle at calc(var(--x) + 40px) calc(var(--y) + 40px),
+    rgb(227 154 119 / 0.55) 0%,
+    rgb(173 83 48 / 0.2) 45%,
+    transparent 70%
+  );
+  filter: blur(10px);
+  opacity: var(--i);
+  pointer-events: none;
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130px circle at var(--x) var(--y), rgb(224 122 69 / 0.14), transparent 70%);
+  opacity: var(--i);
+}
+
+.trace {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px rgb(255 138 61 / 0.8));
+}
+.trace rect {
+  fill: none;
+  stroke: #ff8a3d;
+  stroke-width: 2;
+}
+.trace rect.core {
+  stroke: #ffd2a6;
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  border-radius: inherit;
+  box-shadow:
+    0 0 22px 6px rgb(255 138 61 / 0.3),
+    0 0 56px 18px rgb(224 122 69 / 0.2);
+  opacity: 0;
+  animation: haloFade 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes haloFade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.bloom {
+  position: absolute;
+  z-index: -1;
+  left: 12%;
+  right: 12%;
+  bottom: -26px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(173 83 48 / 0.55), rgb(173 83 48 / 0.22) 55%, transparent);
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+/* Stato acceso. Il passaggio del mouse vale solo dove c'è davvero un mouse:
+   sui telefoni :hover resterebbe attivo dopo il tocco. Sul telefono il
+   bottone si accende solo per un attimo al tocco (classe .flash). */
+@media (hover: hover) {
+  .btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 18px rgb(143 67 38 / 0.22);
+  }
+  .btn:hover .space,
+  .btn:hover .stars,
+  .btn:hover .bloom {
+    opacity: 1;
+  }
+  .btn:active {
+    transform: scale(1.02);
+  }
+}
+.btn:focus-visible,
+.btn.flash {
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgb(143 67 38 / 0.22);
+}
+.btn:focus-visible .space,
+.btn.flash .space,
+.btn:focus-visible .stars,
+.btn.flash .stars,
+.btn:focus-visible .bloom,
+.btn.flash .bloom {
+  opacity: 1;
+}
+/* Il lampo si accende in fretta, così si vede prima che si apra WhatsApp. */
+.btn.flash,
+.btn.flash .space,
+.btn.flash .stars,
+.btn.flash .bloom {
+  transition-duration: 0.18s;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .inner {
+    padding: 12px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .space,
+  .stars,
+  .bloom {
+    transition: none;
+  }
+  .halo {
+    animation: none;
+    opacity: 0.5;
+  }
+  .btn:hover,
+  .btn:focus-visible,
+  .btn.flash {
+    transform: none;
+  }
+}
